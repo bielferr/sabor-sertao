@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sabor do Sertão — Culinária Nordestina em Taboão da Serra</title>
+  <link rel="shortcut icon" href="./assets/icon.png" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Poppins:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#FFF6E8;
+    --sand-dim:#FBEBD4;
+    --gold:#F2A93B;
+    --gold-soft:#F7C468;
+    --clay:#D9711F;
+    --rust:#B23A0E;
+    --earth:#4A2410;
+    --earth-deep:#2E1608;
+    --cactus:#5C7A3D;
+    --cactus-dark:#3E5628;
+    --cream:#FFF6E8;
+    --ink:#3A2213;
+
+    --font-brand: 'Cinzel', serif;
+    --font-serif: 'Playfair Display', serif;
+    --font-ui: 'Poppins', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--sand);
+    overflow-x:hidden;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  section{position:relative;}
+  .eyebrow{
+    font-family:var(--font-ui);
+    font-size:0.72rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--rust);
+    font-weight:600;
+  }
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  :focus-visible{outline:3px solid var(--cactus);outline-offset:3px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:110px 24px 90px;
+    background:
+      radial-gradient(120% 90% at 50% 120%, rgba(178,58,14,0.55), transparent 60%),
+      linear-gradient(180deg, #2E1608 0%, #6B2E0E 22%, #B4501C 46%, #D9711F 62%, #F2A93B 80%, #F7C468 100%);
+    overflow:hidden;
+  }
+  .hero-sky{
+    position:absolute;inset:0;
+    pointer-events:none;
+  }
+  .sun{
+    position:absolute;
+    left:50%;
+    top:74%;
+    width:220px;height:220px;
+    transform:translate(-50%,0);
+    border-radius:50%;
+    background:radial-gradient(circle at 50% 42%, #FFE3A6 0%, #F7C468 38%, #F2A93B 62%, #D9711F 100%);
+    box-shadow:0 0 90px 30px rgba(247,196,104,0.55);
+    animation:sunrise 2.4s cubic-bezier(.2,.7,.3,1) 0.2s both;
+  }
+  @keyframes sunrise{
+    from{ top:120%; opacity:0; }
+    to{ top:74%; opacity:1; }
+  }
+  .horizon{
+    position:absolute;left:0;right:0;bottom:0;height:34%;
+    background:linear-gradient(180deg, rgba(46,22,8,0) 0%, rgba(46,22,8,0.85) 100%);
+  }
+  .cacto-row{
+    position:absolute;
+    bottom:0;left:0;right:0;
+    display:flex;
+    justify-content:space-between;
+    padding:0 4% ;
+    opacity:0.9;
+  }
+  .cacto-row svg{
+    height:clamp(70px,10vw,140px);
+    width:auto;
+    transform-origin:bottom center;
+    animation:grow 1.1s cubic-bezier(.34,1.4,.4,1) both;
+  }
+  .cacto-row svg:nth-child(1){animation-delay:.9s}
+  .cacto-row svg:nth-child(2){animation-delay:1.05s}
+  .cacto-row svg:nth-child(3){animation-delay:1.2s}
+  .cacto-row svg:nth-child(4){animation-delay:1.35s}
+  .cacto-row svg:nth-child(5){animation-delay:1.5s}
+  @keyframes grow{
+    from{ transform:scaleY(0); opacity:0; }
+    to{ transform:scaleY(1); opacity:.9; }
+  }
+
+  .hero-content{position:relative;z-index:2;color:var(--sand);}
+  .hero-mark{
+    font-family:var(--font-ui);
+    font-size:0.75rem;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    color:var(--sand-dim);
+    opacity:.85;
+    margin-bottom:18px;
+    animation:fadeUp .9s ease .1s both;
+  }
+  .hero h1{
+    font-family:var(--font-brand);
+    font-weight:700;
+    font-size:clamp(2.6rem,6vw,4.6rem);
+    line-height:1.05;
+    letter-spacing:0.01em;
+    text-shadow:0 6px 30px rgba(0,0,0,0.35);
+    animation:fadeUp 1s ease .25s both;
+  }
+  .hero-sub{
+    font-family:var(--font-body);
+    font-size:clamp(1rem,1.6vw,1.2rem);
+    max-width:520px;
+    margin:22px auto 0;
+    color:#FFEFD8;
+    animation:fadeUp 1s ease .4s both;
+  }
+  .hero-quote{
+    font-family:var(--font-serif);
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.05rem,1.9vw,1.3rem);
+    max-width:560px;
+    margin:26px auto 0;
+    color:var(--sand);
+    animation:fadeUp 1s ease .55s both;
+  }
+  .hero-ctas{
+    margin-top:38px;
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+    justify-content:center;
+    animation:fadeUp 1s ease .7s both;
+  }
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(18px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .btn{
+    font-family:var(--font-ui);
+    font-weight:600;
+    font-size:0.95rem;
+    padding:16px 34px;
+    border-radius:999px;
+    cursor:pointer;
+    border:2px solid transparent;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg, var(--gold-soft), var(--rust));
+    color:#2E1608;
+    box-shadow:0 0 0 0 rgba(247,196,104,0.6);
+    animation:glow 3.2s ease-in-out infinite;
+  }
+  .btn-primary:hover{transform:translateY(-3px);}
+  @keyframes glow{
+    0%,100%{ box-shadow:0 6px 18px rgba(178,58,14,0.35), 0 0 0 0 rgba(247,196,104,0.45); }
+    50%{ box-shadow:0 6px 22px rgba(178,58,14,0.45), 0 0 24px 6px rgba(247,196,104,0.35); }
+  }
+  .btn-outline{
+    border-color:var(--sand);
+    color:var(--sand);
+    background:transparent;
+  }
+  .btn-outline:hover{background:rgba(255,246,232,0.12); transform:translateY(-3px);}
+
+  .hero-photo{
+    position:relative;
+    z-index:2;
+    margin-top:70px;
+    width:min(760px,88vw);
+    animation:fadeUp 1.1s ease .9s both;
+  }
+  .plate-frame{
+    background:linear-gradient(160deg, #7A3714, #3E1B09);
+    border-radius:22px;
+    padding:10px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.55);
+  }
+  .plate-frame .plate-inner{
+    border-radius:16px;
+    overflow:hidden;
+    background:radial-gradient(120% 100% at 30% 20%, #6B3410, #2E1608 75%);
+    aspect-ratio:16/9;
+    position:relative;
+  }
+  .plate-frame .plate-inner img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    min-width:100%;
+    min-height:100%;
+    object-fit:cover;
+    object-position:center center;
+    display:block;
+    image-rendering:auto;
+    -webkit-transform:translateZ(0);
+    transform:translateZ(0);
+  }
+  .steam{
+    position:absolute;
+    bottom:38%;
+    width:10px;height:60px;
+    border-radius:50%;
+    background:rgba(255,246,232,0.55);
+    filter:blur(4px);
+    animation:steam 3.4s ease-in-out infinite;
+  }
+  .steam.s1{left:44%;animation-delay:0s;}
+  .steam.s2{left:50%;animation-delay:.8s;height:70px;}
+  .steam.s3{left:56%;animation-delay:1.6s;}
+  @keyframes steam{
+    0%{ transform:translateY(0) scaleX(1); opacity:0; }
+    20%{ opacity:.7; }
+    100%{ transform:translateY(-70px) scaleX(1.6); opacity:0; }
+  }
+  .caption{
+    text-align:center;
+    font-family:var(--font-ui);
+    font-size:0.7rem;
+    letter-spacing:0.08em;
+    color:var(--sand-dim);
+    opacity:0.65;
+    margin-top:10px;
+  }
+
+  /* ---------- DIVIDERS ---------- */
+  .divider{
+    display:flex;
+    justify-content:center;
+    padding:26px 0;
+    background:var(--sand);
+  }
+  .divider.on-dark{background:var(--earth-deep);}
+  .divider svg{height:auto;}
+
+  /* ---------- SOBRE ---------- */
+  .sobre{
+    padding:110px 0;
+    background:var(--sand);
+  }
+  .sobre .wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+    align-items:center;
+  }
+  .sobre-photo{
+    border-radius:18px;
+    overflow:hidden;
+    aspect-ratio:4/5;
+    background:linear-gradient(160deg,#F7C468,#D9711F 55%,#7A3714);
+    position:relative;
+    box-shadow:0 24px 48px -20px rgba(74,36,16,0.4);
+  }
+  .sobre-photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    display:block;
+  }
+  .sobre-photo::after{
+    content:'';
+    position:absolute;inset:0;
+    background:radial-gradient(60% 60% at 50% 30%, rgba(255,255,255,0.18), transparent 70%);
+  }
+  .sobre-text .eyebrow{margin-bottom:14px;display:block;}
+  .sobre-text h2{
+    font-family:var(--font-serif);
+    font-weight:700;
+    font-size:clamp(1.8rem,3vw,2.5rem);
+    color:var(--earth);
+    line-height:1.2;
+    margin-bottom:20px;
+  }
+  .sobre-text p{
+    font-size:1.05rem;
+    line-height:1.7;
+    color:#5A3C28;
+    max-width:440px;
+  }
+
+  /* ---------- PRATOS ---------- */
+  .pratos{padding:110px 0 100px;background:var(--sand-dim);}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 56px;}
+  .section-head h2{
+    font-family:var(--font-serif);
+    font-weight:700;
+    font-size:clamp(1.9rem,3.2vw,2.6rem);
+    color:var(--earth);
+    margin-top:12px;
+  }
+  .pratos-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:34px;
+  }
+  .prato-card{
+    background:var(--sand);
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 14px 34px -18px rgba(74,36,16,0.35);
+    opacity:0;
+    transform:translateY(30px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .prato-card.in-view{opacity:1;transform:translateY(0);}
+  .prato-img{
+    aspect-ratio:1/1;
+    position:relative;
+    overflow:hidden;
+  }
+  .prato-img img, .prato-img .fill{
+    width:100%;height:100%;
+    object-fit:cover;
+    transition:transform .55s ease;
+  }
+  .prato-card:hover .prato-img img,
+  .prato-card:hover .prato-img .fill{transform:scale(1.08);}
+  .prato-body{padding:22px 24px 26px;}
+  .prato-body h3{
+    font-family:var(--font-serif);
+    font-size:1.28rem;
+    color:var(--earth);
+    margin-bottom:8px;
+  }
+  .prato-body p{
+    font-size:0.92rem;
+    color:#6B5039;
+    line-height:1.55;
+    margin-bottom:14px;
+  }
+  .prato-price{
+    font-family:var(--font-ui);
+    font-weight:600;
+    color:var(--rust);
+    font-size:1.05rem;
+  }
+
+  /* ---------- GALERIA ---------- */
+  .galeria{padding:110px 0;background:var(--sand);}
+  .masonry{
+    columns:3 220px;
+    column-gap:22px;
+  }
+  .masonry .item{
+    break-inside:avoid;
+    margin-bottom:22px;
+    border-radius:16px;
+    overflow:hidden;
+    position:relative;
+    box-shadow:0 10px 26px -14px rgba(74,36,16,0.4);
+  }
+  .masonry .item img,.masonry .item .fill{width:100%;display:block;}
+  .masonry .item img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    display:block;
+  }
+  .tag-chip{
+    position:absolute;top:12px;left:12px;
+    font-family:var(--font-ui);
+    font-size:0.65rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    background:rgba(46,22,8,0.68);
+    color:var(--sand);
+    padding:6px 12px;
+    border-radius:999px;
+  }
+
+  /* ---------- DEPOIMENTOS ---------- */
+  .depoimentos{padding:110px 0;background:var(--sand-dim);}
+  .cordel-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+  }
+  .cordel-card{
+    background:#FFFBF2;
+    border:1px solid #EAD4AC;
+    padding:34px 26px 28px;
+    position:relative;
+    box-shadow:0 12px 26px -16px rgba(74,36,16,0.35);
+    clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),97% 100%,94% calc(100% - 8px),90% 100%,86% calc(100% - 8px),82% 100%,78% calc(100% - 8px),74% 100%,70% calc(100% - 8px),66% 100%,62% calc(100% - 8px),58% 100%,54% calc(100% - 8px),50% 100%,46% calc(100% - 8px),42% 100%,38% calc(100% - 8px),34% 100%,30% calc(100% - 8px),26% 100%,22% calc(100% - 8px),18% 100%,14% calc(100% - 8px),10% 100%,6% calc(100% - 8px),2% 100%,0 calc(100% - 10px));
+  }
+  .cordel-card::before{
+    content:'';
+    position:absolute;top:0;left:16px;right:16px;
+    height:2px;
+    background:repeating-linear-gradient(90deg,#B23A0E 0 8px, transparent 8px 14px);
+  }
+  .cordel-card p.quote{
+    font-family:var(--font-serif);
+    font-style:italic;
+    font-size:1.05rem;
+    line-height:1.6;
+    color:var(--earth);
+    margin:10px 0 18px;
+  }
+  .cordel-card .author{
+    font-family:var(--font-ui);
+    font-weight:600;
+    font-size:0.85rem;
+    color:var(--rust);
+  }
+  .cordel-card .author span{
+    display:block;
+    font-weight:400;
+    color:#8A6A4C;
+    font-size:0.78rem;
+    margin-top:2px;
+  }
+
+  /* ---------- DIFERENCIAIS ---------- */
+  .diferenciais{padding:100px 0;background:var(--sand);}
+  .dif-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:22px;
+  }
+  .dif-card{
+    text-align:center;
+    padding:30px 16px;
+  }
+  .dif-icon{font-size:2.1rem;margin-bottom:14px;}
+  .dif-card h4{
+    font-family:var(--font-ui);
+    font-weight:600;
+    font-size:0.98rem;
+    color:var(--earth);
+    margin-bottom:6px;
+  }
+  .dif-card p{font-size:0.85rem;color:#7A5C42;line-height:1.5;}
+
+  /* ---------- CTA ---------- */
+  .cta{
+    padding:130px 24px;
+    text-align:center;
+    background:
+      radial-gradient(80% 60% at 50% 100%, rgba(217,113,31,0.35), transparent),
+      linear-gradient(180deg,#1F0F05,#3E1B09 60%,#5C2E0F);
+    position:relative;
+    overflow:hidden;
+  }
+  .cta h2{
+    font-family:var(--font-serif);
+    font-weight:700;
+    font-style:italic;
+    color:var(--sand);
+    font-size:clamp(2rem,4vw,3rem);
+    margin-bottom:16px;
+  }
+  .cta p{
+    font-family:var(--font-body);
+    color:#F2D9B8;
+    font-size:1.05rem;
+    margin-bottom:38px;
+  }
+  .btn-huge{
+    font-size:1.15rem;
+    padding:22px 54px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--earth-deep);
+    color:var(--sand-dim);
+    padding:70px 0 30px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr 0.9fr;
+    gap:48px;
+    margin-bottom:50px;
+  }
+  .footer-grid h5{
+    font-family:var(--font-ui);
+    font-weight:600;
+    font-size:0.85rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--gold-soft);
+    margin-bottom:18px;
+  }
+  .footer-grid p, .footer-grid li{
+    font-size:0.92rem;
+    line-height:1.8;
+    color:#E9D6BE;
+  }
+  .map-mock{
+    aspect-ratio:16/10;
+    border-radius:14px;
+    overflow:hidden;
+    position:relative;
+    background:
+      linear-gradient(#6B4A2E 1px, transparent 1px) 0 0/28px 28px,
+      linear-gradient(90deg,#6B4A2E 1px, transparent 1px) 0 0/28px 28px,
+      #3E2A18;
+  }
+  .map-pin{
+    position:absolute;top:44%;left:52%;
+    width:20px;height:20px;
+    background:var(--rust);
+    border-radius:50% 50% 50% 0;
+    transform:rotate(-45deg);
+    box-shadow:0 0 0 6px rgba(178,58,14,0.25);
+  }
+  .footer-social{display:flex;gap:14px;margin-top:6px;}
+  .footer-social a{
+    width:40px;height:40px;
+    border:1px solid rgba(247,196,104,0.4);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.05rem;
+    color:var(--sand-dim);
+    transition:background .25s ease, transform .25s ease;
+  }
+  .footer-social a:hover{
+    background:rgba(247,196,104,0.15);
+    transform:translateY(-2px);
+  }
+  .footer-social svg{
+    width:18px;
+    height:18px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.7;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+  }
+  .demo-pill{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    margin-bottom:16px;
+    padding:8px 14px;
+    border-radius:999px;
+    border:1px solid rgba(178,58,14,0.2);
+    background:rgba(242,169,59,0.16);
+    color:var(--rust);
+    font-family:var(--font-ui);
+    font-size:0.74rem;
+    font-weight:600;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+  }
+  .footer-bottom{
+    border-top:1px solid rgba(247,196,104,0.15);
+    padding-top:24px;
+    text-align:center;
+    font-size:0.78rem;
+    color:#B79470;
+  }
+  .footer-signature{
+    margin-top:10px;
+    font-size:0.72rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:#A57A4F;
+  }
+
+  @media (max-width:860px){
+    .sobre .wrap{grid-template-columns:1fr;}
+    .pratos-grid{grid-template-columns:repeat(2,1fr);}
+    .cordel-grid{grid-template-columns:1fr;}
+    .dif-grid{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1fr;}
+    .masonry{columns:2 160px;}
+  }
+  @media (max-width:520px){
+    .pratos-grid{grid-template-columns:1fr;}
+    .dif-grid{grid-template-columns:1fr;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-sky">
+    <div class="sun"></div>
+    <div class="cacto-row" aria-hidden="true">
+      <svg viewBox="0 0 40 100" width="34"><path d="M20 100V30c0-8 8-8 8-16 0-6-5-8-5-8" stroke="#3E5628" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M20 55c-6 0-6-6-6-10s0-8 0-8" stroke="#3E5628" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 40 100" width="48"><path d="M20 100V20" stroke="#3E5628" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M20 60c8 0 8-8 8-14s0-10 0-10" stroke="#3E5628" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M20 45c-7 0-7-7-7-12s0-9 0-9" stroke="#3E5628" stroke-width="8" fill="none" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 40 100" width="30"><path d="M20 100V35c0-9 7-9 7-17 0-5-4-7-4-7" stroke="#3E5628" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 40 100" width="48"><path d="M20 100V20" stroke="#3E5628" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M20 50c-8 0-8-8-8-13s0-11 0-11" stroke="#3E5628" stroke-width="8" fill="none" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 40 100" width="34"><path d="M20 100V30c0-8 8-8 8-16 0-6-5-8-5-8" stroke="#3E5628" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+    </div>
+    <div class="horizon"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-mark">Taboão da Serra · SP</div>
+    <h1>Sabor do Sertão</h1>
+    <p class="hero-quote">"Buffet, pratos típicos e o sabor que lembra a casa da vó."</p>
+    <p class="hero-sub">A verdadeira culinária nordestina, servida com fartura e afeto — todos os dias.</p>
+    <div class="hero-ctas">
+      <a href="#pratos" class="btn btn-primary">Ver Cardápio</a>
+      <a href="https://wa.me/5511999999999" class="btn btn-outline">Pedir pelo WhatsApp</a>
+    </div>
+
+    <div class="hero-photo">
+      <div class="plate-frame">
+        <div class="plate-inner">
+          <div class="steam s1"></div>
+          <div class="steam s2"></div>
+          <div class="steam s3"></div>
+          <img src="./assets/comida-nordestina.jpg
+          " alt="Prato típico nordestino">
+        </div>
+      </div>
+      <p class="caption">imagem conceitual — baião de dois fumegante · substituir por foto real do prato</p>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER: CORDEL -->
+<div class="divider" aria-hidden="true">
+  <svg width="820" height="70" viewBox="0 0 820 70">
+    <line x1="0" y1="8" x2="820" y2="8" stroke="#B23A0E" stroke-width="2"/>
+    <g font-family="sans-serif">
+      <path d="M20 8 L60 8 L40 46 Z" fill="#F2A93B"/>
+      <path d="M100 8 L140 8 L120 50 Z" fill="#D9711F"/>
+      <path d="M180 8 L220 8 L200 44 Z" fill="#5C7A3D"/>
+      <path d="M260 8 L300 8 L280 50 Z" fill="#B23A0E"/>
+      <path d="M340 8 L380 8 L360 46 Z" fill="#F2A93B"/>
+      <path d="M420 8 L460 8 L440 50 Z" fill="#D9711F"/>
+      <path d="M500 8 L540 8 L520 44 Z" fill="#5C7A3D"/>
+      <path d="M580 8 L620 8 L600 50 Z" fill="#B23A0E"/>
+      <path d="M660 8 L700 8 L680 46 Z" fill="#F2A93B"/>
+      <path d="M740 8 L780 8 L760 50 Z" fill="#D9711F"/>
+    </g>
+  </svg>
+</div>
+
+<!-- SOBRE -->
+<section class="sobre">
+  <div class="wrap">
+    <div class="sobre-photo" role="img" aria-label="Foto do salão do restaurante">
+      <img src="./assets/ambiente.jfif" alt="Ambiente do restaurante">
+    </div>
+    <div class="sobre-text">
+      <span class="eyebrow">Sobre nós</span>
+      <h2>Mais do que um restaurante,<br>um pedaço do Nordeste.</h2>
+      <p>Servido todos os dias, com o tempero de quem aprendeu na cozinha da vó — arroz soltinho, carne de sol na brasa e aquele cheirinho de casa cheia.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER: CACTO -->
+<div class="divider" aria-hidden="true">
+  <svg width="760" height="60" viewBox="0 0 760 60">
+    <line x1="0" y1="52" x2="760" y2="52" stroke="#5C7A3D" stroke-width="2" opacity="0.5"/>
+    <path d="M60 52V20c0-6 6-6 6-12 0-4-3-6-3-6" stroke="#5C7A3D" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M300 52V14" stroke="#5C7A3D" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M300 34c-6 0-6-6-6-10s0-7 0-7" stroke="#5C7A3D" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M540 52V20c0-6 6-6 6-12 0-4-3-6-3-6" stroke="#5C7A3D" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M700 52V26c0-5 5-5 5-10" stroke="#5C7A3D" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<!-- PRATOS -->
+<section class="pratos" id="pratos">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Cardápio</span>
+      <div class="demo-pill">Versão demonstrativa</div>
+      <h2>Pratos típicos, no capricho</h2>
+    </div>
+    <div class="pratos-grid">
+
+      <article class="prato-card">
+        <div class="prato-img"><img src="./assets/comida.jfif" alt="Baião de Dois"></div>
+        <div class="prato-body">
+          <h3>🍛 Baião de Dois</h3>
+          <p>Arroz, feijão verde, queijo coalho e carne de sol desfiada.</p>
+          <span class="prato-price">R$ 39,90</span>
+        </div>
+      </article>
+
+      <article class="prato-card">
+        <div class="prato-img"><img src="./assets/principal.jfif" alt="Carne de Sol na Chapa"></div>
+        <div class="prato-body">
+          <h3>🥩 Carne de Sol na Chapa</h3>
+          <p>Grelhada na hora, com macaxeira frita e manteiga de garrafa.</p>
+          <span class="prato-price">R$ 46,90</span>
+        </div>
+      </article>
+
+      <article class="prato-card">
+        <div class="prato-img"><img src="./assets/Cuscuz Nordestino.jfif" alt="Cuscuz Nordestino"></div>
+        <div class="prato-body">
+          <h3>🌽 Cuscuz Nordestino</h3>
+          <p>No ponto certo, acompanhado de ovo, queijo coalho e nata.</p>
+          <span class="prato-price">R$ 24,90</span>
+        </div>
+      </article>
+
+      <article class="prato-card">
+        <div class="prato-img"><img src="./assets/Queijo Coalho na Brasa.jfif" alt="Queijo Coalho na Brasa"></div>
+        <div class="prato-body">
+          <h3>🧀 Queijo Coalho na Brasa</h3>
+          <p>Grelhado no espeto, com toque de rapadura derretida.</p>
+          <span class="prato-price">R$ 19,90</span>
+        </div>
+      </article>
+
+      <article class="prato-card">
+        <div class="prato-img"><img src="./assets/Macaxeira com Manteiga de Garrafa.jfif" alt="Macaxeira com Manteiga de Garrafa"></div>
+        <div class="prato-body">
+          <h3>🍠 Macaxeira com Manteiga de Garrafa</h3>
+          <p>Cozida no ponto, dourada e regada na manteiga de garrafa.</p>
+          <span class="prato-price">R$ 17,90</span>
+        </div>
+      </article>
+
+      <article class="prato-card">
+        <div class="prato-img"><img src="./assets/foto Rapadura com Queijo.jfif" alt="Rapadura com Queijo"></div>
+        <div class="prato-body">
+          <h3>🍯 Rapadura com Queijo</h3>
+          <p>A sobremesa clássica do sertão, doce e salgada na medida.</p>
+          <span class="prato-price">R$ 14,90</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER: SOL -->
+<div class="divider" aria-hidden="true">
+  <svg width="140" height="140" viewBox="0 0 140 140">
+    <g stroke="#F2A93B" stroke-width="4" stroke-linecap="round">
+      <line x1="70" y1="8" x2="70" y2="28"/>
+      <line x1="70" y1="112" x2="70" y2="132"/>
+      <line x1="8" y1="70" x2="28" y2="70"/>
+      <line x1="112" y1="70" x2="132" y2="70"/>
+      <line x1="26" y1="26" x2="40" y2="40"/>
+      <line x1="100" y1="100" x2="114" y2="114"/>
+      <line x1="26" y1="114" x2="40" y2="100"/>
+      <line x1="100" y1="40" x2="114" y2="26"/>
+    </g>
+    <circle cx="70" cy="70" r="26" fill="#D9711F"/>
+  </svg>
+</div>
+
+<!-- GALERIA -->
+<section class="galeria">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Galeria</span>
+      <h2>Clientes, comida e ambiente</h2>
+    </div>
+    <div class="masonry">
+      <div class="item" style="height:260px;"><img src="./assets/comida.jfif" alt="Comida"><span class="tag-chip">Comida</span></div>
+      <div class="item" style="height:190px;"><img src="./assets/ambiente.jfif" alt="Ambiente"><span class="tag-chip">Ambiente</span></div>
+      <div class="item" style="height:230px;"><img src="./assets/cliente.jfif" alt="Clientes"><span class="tag-chip">Clientes</span></div>
+      <div class="item" style="height:170px;"><img src="./assets/Cuscuz Nordestino.jfif" alt="Cuscuz Nordestino"><span class="tag-chip">Comida</span></div>
+      <div class="item" style="height:240px;"><img src="./assets/ambiente2.jfif" alt="Ambiente"><span class="tag-chip">Ambiente</span></div>
+      <div class="item" style="height:200px;"><img src="./assets/cliente.jfif" alt="Clientes"><span class="tag-chip">Clientes</span></div>
+    </div>
+    <p class="caption" style="margin-top:18px;">imagens conceituais — substituir pelas fotos reais do restaurante</p>
+  </div>
+</section>
+
+<!-- DIVIDER: RENDA NORDESTINA -->
+<div class="divider" aria-hidden="true">
+  <svg width="820" height="26" viewBox="0 0 820 26">
+    <path d="M0 0 Q 20 26 40 0 T 80 0 T 120 0 T 160 0 T 200 0 T 240 0 T 280 0 T 320 0 T 360 0 T 400 0 T 440 0 T 480 0 T 520 0 T 560 0 T 600 0 T 640 0 T 680 0 T 720 0 T 760 0 T 800 0"
+      fill="none" stroke="#B23A0E" stroke-width="2"/>
+  </svg>
+</div>
+
+<!-- DEPOIMENTOS -->
+<section class="depoimentos">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Quem já provou</span>
+      <h2>Depoimentos</h2>
+    </div>
+    <div class="cordel-grid">
+      <div class="cordel-card">
+        <p class="quote">"O baião de dois é igualzinho ao da minha avó em Caruaru. Chorei de saudade."</p>
+        <p class="author">Marcos A.<span>Cliente há 2 anos</span></p>
+      </div>
+      <div class="cordel-card">
+        <p class="quote">"Atendimento que parece de família. A gente entra cliente e sai parente."</p>
+        <p class="author">Rita S.<span>Cliente frequente</span></p>
+      </div>
+      <div class="cordel-card">
+        <p class="quote">"O cheiro de manteiga de garrafa invade a rua. Melhor cuscuz de Taboão!"</p>
+        <p class="author">João P.<span>Delivery semanal</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="diferenciais">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Por que a gente</span>
+      <h2>Diferenciais</h2>
+    </div>
+    <div class="dif-grid">
+      <div class="dif-card"><div class="dif-icon">🌽</div><h4>Ingredientes selecionados</h4><p>Direto do sertão para a mesa.</p></div>
+      <div class="dif-card"><div class="dif-icon">🥘</div><h4>Receita tradicional</h4><p>Passada de geração em geração.</p></div>
+      <div class="dif-card"><div class="dif-icon">❤️</div><h4>Atendimento familiar</h4><p>Aqui, cliente vira parente.</p></div>
+      <div class="dif-card"><div class="dif-icon">🚗</div><h4>Delivery</h4><p>O sertão chega até você.</p></div>
+      <div class="dif-card"><div class="dif-icon">📍</div><h4>Fácil localização</h4><p>Pertinho de você, em Taboão.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <h2>Hoje tem comida nordestina.</h2>
+  <p>Esperamos você.</p>
+  <a href="https://wa.me/5511999999999" class="btn btn-primary btn-huge">Pedir Agora</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h5>Localização</h5>
+        <div class="map-mock"><div class="map-pin"></div></div>
+      </div>
+      <div>
+        <h5>Horários</h5>
+        <ul>
+          <li>Ter a Sex — 11h às 15h · 18h às 22h</li>
+          <li>Sáb e Dom — 11h às 16h</li>
+          <li>Segunda — Fechado</li>
+        </ul>
+      </div>
+      <div>
+        <h5>Fale com a gente</h5>
+        <ul>
+          <li>📞 (11) 99999-9999</li>
+          <li>📍 Taboão da Serra, SP</li>
+        </ul>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/umggabriel.whos/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"></circle></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/bielferr" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5A1.56 1.56 0 1 0 6.94 5.38a1.56 1.56 0 0 0 0 3.12Z"></path><path d="M5.5 9.5h2.88v8.5H5.5z"></path><path d="M10.8 9.5h2.76v1.16h.04c.38-.72 1.32-1.48 2.72-1.48 2.91 0 3.45 1.91 3.45 4.4v5.42h-2.88v-5.06c0-1.2-.02-2.74-1.67-2.74-1.67 0-1.93 1.3-1.93 2.65v5.15H10.8z"></path></svg>
+          </a>
+          <a href="https://github.com/bielferr/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.3-4.3-2.1-6-2.5M15 21v-3.3a2.8 2.8 0 0 0-.8-2.2c2.7-.3 5.6-1.3 5.6-6a4.7 4.7 0 0 0-1.3-3.2 4.4 4.4 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.1 12.1 0 0 0-6.3 0C5.7 2.8 4.6 3.1 4.6 3.1a4.4 4.4 0 0 0-.1 3.2 4.7 4.7 0 0 0-1.3 3.2c0 4.7 2.9 5.7 5.6 6a2.8 2.8 0 0 0-.8 2.2V21"></path></svg>
+          </a>
+          <a href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5a10.8 10.8 0 0 1 0 15.3L17.8 16l1.3-3.5a8.7 8.7 0 1 0-4.2 4.2L8 17.6l-2.2 2.8a10.8 10.8 0 1 1 14.7-16.9Z"></path><path d="M15.7 13.7c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.2-.8.9-.9 1.1-.2.2-.3.2-.6.1a7.5 7.5 0 0 1-2.2-1.4 8.3 8.3 0 0 1-1.5-1.9c-.2-.3 0-.5.1-.6l.3-.3c.1-.1.2-.2.3-.4a.3.3 0 0 0 0-.3c0-.1-.7-1.7-.9-2.3-.2-.6-.4-.5-.7-.5h-.6c-.2 0-.5.1-.8.3a1.4 1.4 0 0 0-.4 1.1c0 .4.2 1.1.4 1.5.2.4 2.3 3.8 5.3 5.2.3.1.6.2.8.3.4.1.8.1 1.1.1.3 0 .9-.4 1.2-.7.2-.3.3-.7.3-1.1 0-.2 0-.3-.1-.4Z"></path></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>Sabor do Sertão · conceito visual criado para apresentação — fotos ilustrativas, a substituir por imagens reais.</div>
+      <div class="footer-signature">Conceito desenvolvido por Gabriel Ferreira.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in-view'); io.unobserve(e.target); } });
+  },{ threshold:0.15 });
+  document.querySelectorAll('.prato-card').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
